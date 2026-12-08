@@ -38,7 +38,47 @@
                     <a href="images/other/full/GROUP01.jpg" download="4mini2026_group_photo.jpg" class="ctrl-btn active" style="display:inline-block; text-decoration:none; padding:8px 18px;">📥 集合写真を高画質保存する</a>
                 </div>
             </section>
-
+<section class="event-section" style="text-align:center; padding:18px; border:2px solid #d4af37; background:#fffdf5;">
+                <span class="event-label" style="margin-bottom:8px; display:inline-block; background:#000; color:#ff0;">2026 AWARD WINNERS</span>
+                <h2 style="margin:6px 0 14px; font-size:1.2rem;">🏆 #5 アワード受賞者</h2>
+                <div class="award-grid">
+                    <div class="award-card">
+                        <div class="award-title">JIB賞</div>
+                        <a href="images/other/full/AWARD01.jpg" download="4mini2026_award_jib.jpg">
+                            <img src="images/other/full/AWARD01.jpg" alt="JIB賞" loading="lazy" />
+                        </a>
+                        <a href="images/other/full/AWARD01.jpg" download="4mini2026_award_jib.jpg" class="ctrl-btn active award-dl">📥 高画質保存</a>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-title">NORMAL LOOK賞</div>
+                        <a href="images/other/full/AWARD02.jpg" download="4mini2026_award_normal_look.jpg">
+                            <img src="images/other/full/AWARD02.jpg" alt="NORMAL LOOK賞" loading="lazy" />
+                        </a>
+                        <a href="images/other/full/AWARD02.jpg" download="4mini2026_award_normal_look.jpg" class="ctrl-btn active award-dl">📥 高画質保存</a>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-title">DISTANT賞</div>
+                        <a href="images/other/full/AWARD03.jpg" download="4mini2026_award_distant.jpg">
+                            <img src="images/other/full/AWARD03.jpg" alt="DISTANT賞" loading="lazy" />
+                        </a>
+                        <a href="images/other/full/AWARD03.jpg" download="4mini2026_award_distant.jpg" class="ctrl-btn active award-dl">📥 高画質保存</a>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-title">GOOD DESIGN賞</div>
+                        <a href="images/other/full/AWARD04.jpg" download="4mini2026_award_good_design.jpg">
+                            <img src="images/other/full/AWARD04.jpg" alt="GOOD DESIGN賞" loading="lazy" />
+                        </a>
+                        <a href="images/other/full/AWARD04.jpg" download="4mini2026_award_good_design.jpg" class="ctrl-btn active award-dl">📥 高画質保存</a>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-title">GAL SELECT賞</div>
+                        <a href="images/other/full/AWARD05.jpg" download="4mini2026_award_gal_select.jpg">
+                            <img src="images/other/full/AWARD05.jpg" alt="GAL SELECT賞" loading="lazy" />
+                        </a>
+                        <a href="images/other/full/AWARD05.jpg" download="4mini2026_award_gal_select.jpg" class="ctrl-btn active award-dl">📥 高画質保存</a>
+                    </div>
+                </div>
+            </section>
             <section class="event-section" style="text-align:center; padding:18px; border:2px solid #d4af37; background:#fffdf5;">
                 <span class="event-label" style="margin-bottom:8px; display:inline-block; background:#b8860b; color:#fff;">20m RACE PODIUM</span>
                 <h2 style="margin:6px 0 12px; font-size:1.2rem;">🏆 人力20mレース 表彰台（1位・2位・3位）</h2>
@@ -144,7 +184,7 @@ const PHOTO_FILES = {"entry": ["001.jpg", "002.jpg", "003.jpg", "004.jpg", "005.
                 });
             });
             (PHOTO_FILES["other"] || []).forEach(fname => {
-                if (fname.startsWith("GROUP") || fname.startsWith("PODIUM") || fname.startsWith("RACE")) return;
+                if (fname.startsWith("GROUP") || fname.startsWith("PODIUM") || fname.startsWith("RACE") || fname.startsWith("AWARD")) return;
                 const meta = CATEGORY_META.other;
                 const stem = fname.replace(/\.[^.]+$/, "");
                 list.push({
