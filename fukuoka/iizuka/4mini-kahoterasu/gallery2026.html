@@ -269,6 +269,24 @@ const PHOTO_FILES = {"entry": ["001.jpg", "002.jpg", "003.jpg", "004.jpg", "005.
         document.querySelectorAll(".model-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".model-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentModel=b.dataset.model;if(currentModel!=="all"&&currentCategory==="other"){currentCategory="entry";document.querySelectorAll(".cat-btn").forEach(x=>x.classList.toggle("active",x.dataset.cat==="entry"));}renderGallery();}));document.getElementById("sort-newest").addEventListener("click", () => { sortOrder = "newest"; document.getElementById("sort-newest").classList.add("active"); document.getElementById("sort-oldest").classList.remove("active"); renderGallery(); });
         document.getElementById("sort-oldest").addEventListener("click", () => { sortOrder = "oldest"; document.getElementById("sort-oldest").classList.add("active"); document.getElementById("sort-newest").classList.remove("active"); renderGallery(); });
         document.getElementById("reload-btn").addEventListener("click", () => location.reload());
+        // 上部特別写真（集合・アワード・表彰台）は画像クリックで拡大モーダル表示
+        const specialLinks = Array.from(document.querySelectorAll('a[download]')).filter(a => a.querySelector('img'));
+        const specialList = specialLinks.map(a => {
+            const img = a.querySelector('img');
+            return {
+                full: a.getAttribute('href'),
+                filename: a.getAttribute('download') || 'photo.jpg',
+                catName: '特別写真',
+                label: img.getAttribute('alt') || ''
+            };
+        });
+        specialLinks.forEach((a, idx) => {
+            a.style.cursor = 'zoom-in';
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                openModal(specialList, idx);
+            });
+        });
         renderGallery();
     </script>
 </body>
